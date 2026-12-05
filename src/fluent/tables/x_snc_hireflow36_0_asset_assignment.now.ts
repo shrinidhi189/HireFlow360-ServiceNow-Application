@@ -1,0 +1,56 @@
+import {
+    Table,
+    BooleanColumn,
+    ChoiceColumn,
+    DateTimeColumn,
+    ReferenceColumn,
+    StringColumn,
+} from '@servicenow/sdk/core'
+
+export const x_snc_hireflow36_0_asset_assignment = Table({
+    name: 'x_snc_hireflow36_0_asset_assignment',
+    label: 'HireFlow Asset Assignment',
+    audit: true,
+    schema: {
+        acknowledged_on: DateTimeColumn({ label: 'Acknowledged On' }),
+        allocation_date: DateTimeColumn({ label: 'Allocation Date' }),
+        asset: ReferenceColumn({ label: 'Asset', referenceTable: 'alm_hardware' }),
+        asset_type: ChoiceColumn({
+            label: 'Asset Type',
+            choices: {
+                virtual_desktop: { label: 'Virtual Desktop' },
+                laptop: { label: 'Laptop' },
+                monitor: { label: 'Monitor' },
+                other: { label: 'Other' },
+                desktop: { label: 'Desktop' },
+                id_card: { label: 'ID Card' },
+                workspace: { label: 'Workspace' },
+            },
+            mandatory: true,
+        }),
+        assigned_by: ReferenceColumn({ label: 'Assigned By', referenceTable: 'sys_user' }),
+        assignment_status: ChoiceColumn({
+            label: 'Assignment Status',
+            choices: {
+                requested: { label: 'Requested' },
+                returned: { label: 'Returned' },
+                assigned: { label: 'Assigned' },
+                reserved: { label: 'Reserved' },
+            },
+            mandatory: true,
+            default: 'requested',
+        }),
+        delivered_on: DateTimeColumn({ label: 'Delivered On' }),
+        equipment_type: StringColumn({ label: 'Equipment Type', maxLength: 40 }),
+        fulfilment_state: StringColumn({ label: 'Fulfilment State', maxLength: 40, default: 'request_received' }),
+        is_loaner: BooleanColumn({ label: 'Is Loaner', mandatory: true, default: false }),
+        joiner: ReferenceColumn({ label: 'Joiner', referenceTable: 'x_snc_hireflow36_0_joiner', mandatory: true }),
+        location_detail: StringColumn({ label: 'Location Detail', maxLength: 200 }),
+        reference_no: StringColumn({ label: 'Reference No', maxLength: 80 }),
+        remarks: StringColumn({ label: 'Remarks', maxLength: 4000 }),
+        requested_date: DateTimeColumn({ label: 'Requested Date', mandatory: true }),
+        verified_by: ReferenceColumn({ label: 'Verified By', referenceTable: 'sys_user' }),
+        verified_on: DateTimeColumn({ label: 'Verified On' }),
+        work_mode: StringColumn({ label: 'Work Mode', maxLength: 20 }),
+    },
+})

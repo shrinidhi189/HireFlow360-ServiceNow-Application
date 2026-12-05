@@ -1,0 +1,71 @@
+import {
+    Table,
+    ChoiceColumn,
+    DateColumn,
+    IntegerColumn,
+    ReferenceColumn,
+    StringColumn,
+} from '@servicenow/sdk/core'
+
+export const x_snc_hireflow36_0_job_requisition = Table({
+    name: 'x_snc_hireflow36_0_job_requisition',
+    label: 'HireFlow Job Requisition',
+    audit: true,
+    autoNumber: { prefix: 'REQ', number: 1000, numberOfDigits: 6 },
+    schema: {
+        closing_date: DateColumn({ label: 'Application Closing Date' }),
+        department: ReferenceColumn({ label: 'Department', referenceTable: 'cmn_department', mandatory: true }),
+        employment_type: ChoiceColumn({
+            label: 'Employment Type',
+            choices: {
+                full_time: { label: 'Full Time' },
+                part_time: { label: 'Part Time' },
+                internship: { label: 'Internship' },
+                contract: { label: 'Contract' },
+            },
+            mandatory: true,
+        }),
+        hiring_manager: ReferenceColumn({ label: 'Hiring Manager', referenceTable: 'sys_user' }),
+        job_description: StringColumn({ label: 'Job Description', maxLength: 4000, mandatory: true }),
+        job_title: StringColumn({ label: 'Job Title', maxLength: 150, mandatory: true }),
+        location: ReferenceColumn({ label: 'Location', referenceTable: 'cmn_location', mandatory: true }),
+        maximum_experience: IntegerColumn({ label: 'Maximum Experience (Years)' }),
+        minimum_experience: IntegerColumn({ label: 'Minimum Experience (Years)', default: 0 }),
+        openings: IntegerColumn({ label: 'Number of Openings', mandatory: true, default: 1 }),
+        posting_date: DateColumn({ label: 'Posting Date' }),
+        priority: ChoiceColumn({
+            label: 'Priority',
+            choices: {
+                medium: { label: 'Medium' },
+                high: { label: 'High' },
+                low: { label: 'Low' },
+                urgent: { label: 'Urgent' },
+            },
+            mandatory: true,
+            default: 'medium',
+        }),
+        required_skills: StringColumn({ label: 'Required Skills', maxLength: 2000 }),
+        requisition_id: StringColumn({
+            label: 'Requisition ID',
+            maxLength: 40,
+            readOnly: true,
+            unique: true,
+            default: 'javascript:global.getNextObjNumberPadded();',
+        }),
+        requisition_status: ChoiceColumn({
+            label: 'Requisition Status',
+            choices: {
+                approved: { label: 'Approved' },
+                on_hold: { label: 'On Hold' },
+                closed: { label: 'Closed' },
+                cancelled: { label: 'Cancelled' },
+                draft: { label: 'Draft' },
+                open: { label: 'Open' },
+                pending_approval: { label: 'Pending Approval' },
+            },
+            mandatory: true,
+            default: 'draft',
+        }),
+        target_joining_date: DateColumn({ label: 'Target Joining Date' }),
+    },
+})

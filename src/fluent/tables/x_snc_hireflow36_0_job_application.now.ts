@@ -1,0 +1,61 @@
+import {
+    Table,
+    ChoiceColumn,
+    DateColumn,
+    ReferenceColumn,
+    StringColumn,
+} from '@servicenow/sdk/core'
+
+export const x_snc_hireflow36_0_job_application = Table({
+    name: 'x_snc_hireflow36_0_job_application',
+    label: 'HireFlow Job Application',
+    audit: true,
+    autoNumber: { prefix: 'JAP', number: 1000, numberOfDigits: 6 },
+    schema: {
+        applicant: ReferenceColumn({ label: 'Applicant', referenceTable: 'x_snc_hireflow36_0_applicant', mandatory: true }),
+        application_date: DateColumn({ label: 'Application Date', mandatory: true }),
+        application_id: StringColumn({
+            label: 'Application ID',
+            maxLength: 40,
+            readOnly: true,
+            unique: true,
+            default: 'javascript:global.getNextObjNumberPadded();',
+        }),
+        application_status: ChoiceColumn({
+            label: 'Application Status',
+            choices: {
+                submitted: { label: 'Submitted' },
+                offer_accepted: { label: 'Offer Accepted' },
+                offer_declined: { label: 'Offer Declined' },
+                rejected: { label: 'Rejected' },
+                offer_in_progress: { label: 'Offer in Progress' },
+                withdrawn: { label: 'Withdrawn' },
+                offer_released: { label: 'Offer Released' },
+                selected: { label: 'Selected' },
+                under_review: { label: 'Under Review' },
+                shortlisted: { label: 'Shortlisted' },
+                interview_in_progress: { label: 'Interview in Progress' },
+                interview_scheduled: { label: 'Interview Scheduled' },
+            },
+            mandatory: true,
+            default: 'submitted',
+        }),
+        assigned_recruiter: ReferenceColumn({ label: 'Assigned Recruiter', referenceTable: 'sys_user' }),
+        current_stage: ChoiceColumn({
+            label: 'Current Recruitment Stage',
+            choices: {
+                hr: { label: 'HR Interview' },
+                completed: { label: 'Completed' },
+                technical: { label: 'Technical Interview' },
+                managerial: { label: 'Managerial Interview' },
+                screening: { label: 'Screening' },
+                application: { label: 'Application Review' },
+                offer: { label: 'Offer Stage' },
+            },
+            default: 'application',
+        }),
+        job_requisition: ReferenceColumn({ label: 'Job Requisition', referenceTable: 'x_snc_hireflow36_0_job_requisition', mandatory: true }),
+        last_stage_update: DateColumn({ label: 'Last Stage Update' }),
+        rejection_reason: StringColumn({ label: 'Rejection Reason', maxLength: 1000 }),
+    },
+})

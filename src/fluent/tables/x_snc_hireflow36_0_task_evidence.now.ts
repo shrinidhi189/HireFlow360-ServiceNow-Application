@@ -1,0 +1,66 @@
+import {
+    Table,
+    BooleanColumn,
+    ChoiceColumn,
+    DateTimeColumn,
+    ReferenceColumn,
+    StringColumn,
+} from '@servicenow/sdk/core'
+
+export const x_snc_hireflow36_0_task_evidence = Table({
+    name: 'x_snc_hireflow36_0_task_evidence',
+    label: 'HireFlow Task Evidence',
+    audit: true,
+    schema: {
+        bgv_document_type: StringColumn({ label: 'BGV Document Type', maxLength: 40 }),
+        bgv_previous_submission: ReferenceColumn({ label: 'Previous Submission', referenceTable: 'x_snc_hireflow36_0_task_evidence' }),
+        bgv_resubmission: BooleanColumn({ label: 'Resubmission' }),
+        bgv_reviewer_comments: StringColumn({ label: 'Reviewer Comments', maxLength: 1000 }),
+        bgv_submission_comments: StringColumn({ label: 'Submission Comments', maxLength: 1000 }),
+        bgv_submission_number: StringColumn({ label: 'BGV Submission Number', maxLength: 40 }),
+        evidence_type: ChoiceColumn({
+            label: 'Evidence Type',
+            choices: {
+                system_record: { label: 'System Record' },
+                other: { label: 'Other' },
+                document: { label: 'Document' },
+                approval: { label: 'Approval' },
+                screenshot: { label: 'Screenshot' },
+            },
+            mandatory: true,
+        }),
+        integration_transaction: ReferenceColumn({ label: 'Integration Transaction', referenceTable: 'x_snc_hireflow36_0_integration_transaction_log' }),
+        joiner: ReferenceColumn({ label: 'Joiner', referenceTable: 'x_snc_hireflow36_0_joiner', mandatory: true }),
+        onboarding_task: ReferenceColumn({ label: 'Onboarding Task', referenceTable: 'x_snc_hireflow36_0_onboarding_task', mandatory: true }),
+        recheck_date: DateTimeColumn({ label: 'Recheck Date' }),
+        rejection_reason: StringColumn({ label: 'Rejection Reason', maxLength: 4000 }),
+        reviewer: ReferenceColumn({ label: 'Reviewer', referenceTable: 'sys_user' }),
+        review_date: DateTimeColumn({ label: 'Review Date' }),
+        review_status: ChoiceColumn({
+            label: 'Review Status',
+            choices: {
+                under_review: { label: 'Under Review' },
+                approved: { label: 'Approved' },
+                submitted: { label: 'Submitted' },
+                rejected: { label: 'Rejected' },
+                resubmission_required: { label: 'Resubmission Required' },
+            },
+            mandatory: true,
+            default: 'submitted',
+        }),
+        source_record: StringColumn({ label: 'Source Record (sys_id)', maxLength: 32 }),
+        source_table: StringColumn({ label: 'Source Table', maxLength: 80 }),
+        submitted_at: DateTimeColumn({ label: 'Submitted At' }),
+        submitted_by: ReferenceColumn({ label: 'Submitted By', referenceTable: 'sys_user' }),
+        valid: BooleanColumn({ label: 'Valid', mandatory: true, readOnly: true, default: false }),
+        verification_method: ChoiceColumn({
+            label: 'Verification Method',
+            choices: {
+                manual: { label: 'Manual' },
+                automated: { label: 'Automated' },
+            },
+            mandatory: true,
+            default: 'manual',
+        }),
+    },
+})

@@ -1,0 +1,16 @@
+﻿{
+  "name": "hireflow360-servicenow",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "^20.20.0 || >=22.22.0"
+  },
+  "scripts": {
+    "build": "now-sdk build",
+    "deploy": "now-sdk deploy"
+  },
+  "devDependencies": {
+    "@servicenow/sdk": "^4.14.0",
+    "typescript": "^5.0.0"
+  }
+}
